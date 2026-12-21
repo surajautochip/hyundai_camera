@@ -97,17 +97,25 @@ private function app_prefix() {
 }
 
 private function dealer_defaults($dealer) {
-	$host = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '127.0.0.1:8085';
+	$is_dev = (defined('ENVIRONMENT') && ENVIRONMENT === 'development');
+	$host = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : ($is_dev ? '127.0.0.1:8085' : '192.168.101.111:4500');
 	$odoo_chat = preg_replace('#^https?://#i', '', $this->odoo_host());
 	$defaults = array(
 		'name' => 'Hyundai Service',
 		'web_server_ip' => $host,
 		'live_chat_server' => $odoo_chat,
 		'dir_name' => 'live',
-		'cam_server' => 'localhost:8088',
+		'cam_server' => $is_dev ? 'localhost:8088' : '192.168.101.111:8088',
 	);
-	$merged = is_array($dealer) ? array_merge($defaults, $dealer) : $defaults;
-	if (defined('ENVIRONMENT') && ENVIRONMENT === 'development') {
+	$merged = $defaults;
+	if (is_array($dealer)) {
+		foreach ($dealer as $k => $v) {
+			if ($v !== null && $v !== '') {
+				$merged[$k] = $v;
+			}
+		}
+	}
+	if ($is_dev) {
 		$merged['web_server_ip'] = $host;
 		$merged['live_chat_server'] = $odoo_chat;
 		$merged['cam_server'] = 'localhost:8088';
@@ -302,7 +310,10 @@ $this->otp_out($res);
 			// echo '<pre>'; print_r($bay_info); exit;
 		    $this->load->model('manage_cam_acess_model');
 		    $insert_id = $this->manage_cam_acess_model->insert_vehicle($bay_info);
-		    $dealer = $this->dealer_defaults($this->manage_cam_acess_model->get_dealership_details());
+		    $dealer_row = !empty($bay_info['company_name'])
+		    	? $this->manage_cam_acess_model->get_dealership_details_name($bay_info['company_name'])
+		    	: $this->manage_cam_acess_model->get_dealership_details();
+		    $dealer = $this->dealer_defaults($dealer_row);
 
 		   	if (!$insert_id) {
 		   		return send_json_response(array("status" => false, "message" => "Unable to insert details, please try again"));

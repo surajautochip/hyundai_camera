@@ -81,10 +81,11 @@ $is_local_dev = (defined('ENVIRONMENT') && ENVIRONMENT === 'development');
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => 'localhost',
+	'hostname' => $is_local_dev ? 'localhost' : '127.0.0.1',
+	'port' => $is_local_dev ? 3306 : 3307,
 	'username' => 'root',
-	'password' => $is_local_dev ? '' : 'Password@123',
-	'database' => $is_local_dev ? 'hyundai_camera_db' : 'update_stream_camera',
+	'password' => '',
+	'database' => $is_local_dev ? 'hyundai_camera_db' : 'camera_db',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,

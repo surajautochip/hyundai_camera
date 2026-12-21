@@ -2,8 +2,8 @@
 	$base_url_prefix = isset($base_prefix) ? $base_prefix : '/camera/';
 	$url_scheme = isset($scheme) ? $scheme : (((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')) ? 'https' : 'http');
 	$js_token = isset($token) ? $token : '';
-	$server_ip = !empty($dealer['live_chat_server']) ? $dealer['live_chat_server'] : '127.0.0.1:8069';
-	$chat_scheme = (strpos($server_ip, '127.0.0.1') !== false || strpos($server_ip, 'localhost') !== false || strpos($server_ip, ':8069') !== false) ? 'http' : $url_scheme;
+	$server_ip = !empty($dealer['live_chat_server']) ? $dealer['live_chat_server'] : '192.168.101.111:8079';
+	$chat_scheme = (strpos($server_ip, '127.0.0.1') !== false || strpos($server_ip, 'localhost') !== false || strpos($server_ip, ':8069') !== false || strpos($server_ip, ':8079') !== false) ? 'http' : $url_scheme;
 ?>
 <footer>
   <div class="container text-center">

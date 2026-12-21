@@ -542,8 +542,8 @@ switch (ENVIRONMENT)
 
 	case 'testing':
 	case 'production':
-		$config['odoo']['host'] = 'https://hyundailive.autovmeet.com';
-		$config['odoo']['database'] = 'hyundai_db';
+		$config['odoo']['host'] = 'http://192.168.101.111:8079';
+		$config['odoo']['database'] = 'hyu_db';
 		$config['odoo']['user'] = 'admin';
 		$config['odoo']['password'] = 'admin';
 	break;

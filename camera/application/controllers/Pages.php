@@ -8,10 +8,11 @@ private $otp_trusted_ips = array('192.168.0.11');
 
 private function odoo_cfg($key = null, $default = null) {
 	$odoo = $this->config->item('odoo');
+	$is_dev = (defined('ENVIRONMENT') && ENVIRONMENT === 'development');
 	if (!is_array($odoo)) {
 		$odoo = array(
-			'host' => 'http://127.0.0.1:8069',
-			'database' => (defined('ENVIRONMENT') && ENVIRONMENT === 'development') ? 'hyndai_db' : 'hyundai_db',
+			'host' => $is_dev ? 'http://127.0.0.1:8069' : 'http://192.168.101.111:8079',
+			'database' => $is_dev ? 'hyndai_db' : 'hyu_db',
 			'user' => 'admin',
 			'password' => 'admin',
 		);
@@ -23,7 +24,8 @@ private function odoo_cfg($key = null, $default = null) {
 }
 
 private function odoo_host() {
-	return rtrim((string) $this->odoo_cfg('host', 'http://127.0.0.1:8069'), '/');
+	$default_host = (defined('ENVIRONMENT') && ENVIRONMENT === 'development') ? 'http://127.0.0.1:8069' : 'http://192.168.101.111:8079';
+	return rtrim((string) $this->odoo_cfg('host', $default_host), '/');
 }
 
 private function odoo_post_json($path, $payload, $timeout = 20) {
@@ -421,7 +423,7 @@ $this->otp_out($res);
 		if(!$token){
 			$token = $this->resolve_track_token();
 		}
-		$default_db = (defined('ENVIRONMENT') && ENVIRONMENT === 'development') ? 'hyndai_db' : 'hyundai_db';
+		$default_db = (defined('ENVIRONMENT') && ENVIRONMENT === 'development') ? 'hyndai_db' : 'hyu_db';
 		$data = [
 			"db" => $this->odoo_cfg('database', $default_db),
 			"user" => $this->odoo_cfg('user', 'admin'),
@@ -445,7 +447,7 @@ $this->otp_out($res);
 		if(!$token){
 			$token = $this->resolve_track_token();
 		}
-		$default_db = (defined('ENVIRONMENT') && ENVIRONMENT === 'development') ? 'hyndai_db' : 'hyundai_db';
+		$default_db = (defined('ENVIRONMENT') && ENVIRONMENT === 'development') ? 'hyndai_db' : 'hyu_db';
 		$data = [
 			"db" => $this->odoo_cfg('database', $default_db),
 			"user" => $this->odoo_cfg('user', 'admin'),

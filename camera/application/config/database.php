@@ -81,11 +81,11 @@ $is_local_dev = (defined('ENVIRONMENT') && ENVIRONMENT === 'development');
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => $is_local_dev ? 'localhost' : '127.0.0.1',
-	'port' => $is_local_dev ? 3306 : 3307,
-	'username' => 'root',
-	'password' => '',
-	'database' => $is_local_dev ? 'hyundai_camera_db' : 'camera_db',
+	'hostname' => $is_local_dev ? 'localhost' : 'kia-camera-db',
+	'port' => 3306,
+	'username' => $is_local_dev ? 'root' : 'Hyundai_camera',
+	'password' => $is_local_dev ? '' : 'HyundaiCamera@2026',
+	'database' => $is_local_dev ? 'hyundai_camera_db' : 'Hyundai_stream_camera',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,

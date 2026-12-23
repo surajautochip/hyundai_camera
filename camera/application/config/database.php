@@ -78,11 +78,12 @@ if (function_exists('mysqli_report')) {
 }
 
 $is_local_dev = (defined('ENVIRONMENT') && ENVIRONMENT === 'development');
+$is_docker_db = !$is_local_dev && (gethostbyname('kia-camera-db') !== 'kia-camera-db');
 
 $db['default'] = array(
 	'dsn'	=> '',
-	'hostname' => $is_local_dev ? 'localhost' : 'kia-camera-db',
-	'port' => 3306,
+	'hostname' => $is_local_dev ? 'localhost' : ($is_docker_db ? 'kia-camera-db' : '127.0.0.1'),
+	'port' => ($is_local_dev || $is_docker_db) ? 3306 : 3307,
 	'username' => $is_local_dev ? 'root' : 'Hyundai_camera',
 	'password' => $is_local_dev ? '' : 'HyundaiCamera@2026',
 	'database' => $is_local_dev ? 'hyundai_camera_db' : 'Hyundai_stream_camera',

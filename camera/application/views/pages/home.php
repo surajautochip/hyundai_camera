@@ -174,7 +174,7 @@
                     <span>Camera <?=$i?></span>
                     <div class="ot-portfolio-item">
                         <figure class="effect-bubba" style="background:#fff">
-                            <video autoplay controls playsinline id="stream<?=$i?>" muted="muted">
+                            <video autoplay controls playsinline id="stream<?=$i?>" muted="muted" style="width: 98%; aspect-ratio: 16/9; object-fit: contain; background: #000;">
                             </video>
                         </figure>
                     </div>

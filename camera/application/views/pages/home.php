@@ -512,12 +512,31 @@
     function attachHlsStream(videoEl, streamUrl) {
         if (!videoEl || !streamUrl) return null;
         var hls = new Hls({ enableWorker: true, lowLatencyMode: true });
-        hls.loadSource(streamUrl);
-        hls.attachMedia(videoEl);
+        var manifestRetryTimer = null;
+        hls.on(Hls.Events.MANIFEST_PARSED, function() {
+            if (manifestRetryTimer) {
+                clearTimeout(manifestRetryTimer);
+                manifestRetryTimer = null;
+            }
+            videoEl.play().catch(function() {});
+        });
         hls.on(Hls.Events.ERROR, function(event, data) {
             if (data && data.fatal) {
                 if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-                    hls.startLoad();
+                    if (
+                        data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR ||
+                        data.details === Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT ||
+                        data.details === Hls.ErrorDetails.MANIFEST_PARSING_ERROR
+                    ) {
+                        if (!manifestRetryTimer) {
+                            manifestRetryTimer = setTimeout(function() {
+                                manifestRetryTimer = null;
+                                hls.loadSource(streamUrl);
+                            }, 2500);
+                        }
+                    } else {
+                        hls.startLoad();
+                    }
                 } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
                     hls.recoverMediaError();
                 } else {
@@ -525,6 +544,8 @@
                 }
             }
         });
+        hls.loadSource(streamUrl);
+        hls.attachMedia(videoEl);
         return hls;
     }
 
